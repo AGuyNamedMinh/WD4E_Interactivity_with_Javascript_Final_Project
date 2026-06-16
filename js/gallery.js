@@ -1,32 +1,44 @@
-/*Name this external file gallery.js*/
-
-function upDate(previewPic){
- /* In this function you should 
-    1) change the url for the background image of the div with the id = "image" 
-    to the source file of the preview image
-    
-    2) Change the text  of the div with the id = "image" 
-    to the alt text of the preview image 
-    */
-
+function upDate(previewPic) {
     const imageDiv = document.getElementById("image");
+
     imageDiv.style.backgroundImage = `url(${previewPic.src})`;
     imageDiv.textContent = previewPic.alt;
 
     console.log(previewPic.src);
     console.log(previewPic.alt);
-	}
+}
 
-function unDo(){
-     /* In this function you should 
-    1) Update the url for the background image of the div with the id = "image" 
-    back to the orginal-image.  You can use the css code to see what that original URL was
-    
-    2) Change the text  of the div with the id = "image" 
-    back to the original text.  You can use the html code to see what that original text was
-    */
-	
+function unDo() {
     const imageDiv = document.getElementById("image");
+
     imageDiv.style.backgroundImage = "url('')";
     imageDiv.textContent = "Hover over an image below to display here.";
-	}
+}
+
+function addTabFocus() {
+
+    console.log("Page loaded");
+
+    const images = document.querySelectorAll(".preview");
+
+    for (let i = 0; i < images.length; i++) {
+
+        console.log(`Adding tabindex to image ${i}`);
+
+        images[i].setAttribute("tabindex", "0");
+
+        images[i].addEventListener("mouseover", function () {
+            upDate(this);
+        });
+
+        images[i].addEventListener("mouseout", unDo);
+
+        images[i].addEventListener("focus", function () {
+            upDate(this);
+        });
+
+        images[i].addEventListener("blur", unDo);
+    }
+}
+
+window.onload = addTabFocus;
